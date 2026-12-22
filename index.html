@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دراسه تايم</title>
+<meta name="claude:search" content="تطبيق مذاكرة للموبايل لطلاب الإعدادي والثانوي والبكالوريا وWE. تختار صفك، تضيف دروس كل مادة وتعلّم على اللي خلصته، وتنافس في ليدر بورد. شكله ورق كرافت وخط أسود تقيل.">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Cairo:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--k:#bc9b7c;--c:#f6eedf;--i:#14100d;--t:#1fb8e8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--k:#3a2e24;--c:#52412f;--i:#fbf3e4;color-scheme:dark}}
+:root[data-theme=dark]{--k:#3a2e24;--c:#52412f;--i:#fbf3e4;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--k) radial-gradient(#0000001c 1px,transparent 1.5px) 0 0/7px 7px;color:var(--i);font:500 16px Cairo,sans-serif}
+main{max-width:460px;margin:auto;padding:14px}
+h1,h2{font-family:Lalezar,sans-serif;font-weight:400;margin:6px 0;line-height:1.3}
+header{display:flex;justify-content:center;align-items:center;gap:8px}h1{font-size:3rem}
+.box,details{background:var(--c);border:3px solid var(--i);border-radius:16px 11px 18px 12px;padding:12px;margin:12px 0}
+input,select,button{font:inherit;color:var(--i);background:var(--c);border:2.5px solid var(--i);border-radius:12px;padding:8px 10px;min-width:0}
+.box input,.box select{width:100%;margin:5px 0}
+button{font-family:Lalezar;cursor:pointer}.go{background:var(--i);color:var(--c);width:100%;font-size:1.3rem}
+summary{font:1.35rem Lalezar;cursor:pointer}
+label,.row{display:flex;gap:8px;align-items:center;margin:8px 0}.row input{flex:1}label span{flex:1;overflow-wrap:anywhere}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--t)}
+nav{display:flex;flex-wrap:wrap;gap:8px}nav button{flex:1}nav .on{background:var(--i);color:var(--c)}
+progress{width:100%;accent-color:var(--t)}
+li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:2px dashed var(--i)}ol{padding:0;margin:0}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>دراسه</h1>
+<svg width="84" height="84" viewBox="0 0 100 100" role="img" aria-label="كتاب بيعيط" stroke="#14100d" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M18 14l60-5 6 70-60 8z" fill="#fff"/><path d="M29 13l6 72" fill="none"/>
+<circle cx="47" cy="40" r="8" fill="#14100d"/><circle cx="68" cy="38" r="8" fill="#14100d"/>
+<g fill="#fff" stroke="none"><circle cx="50" cy="37" r="3"/><circle cx="71" cy="35" r="3"/></g>
+<path d="M44 51q-6 10 0 11t0-11M71 49q-6 10 0 11t0-11" fill="#1fb8e8" stroke-width="2"/>
+<path d="M52 69q7-7 15-1M35 87l-3 9M70 83l4 11" fill="none"/></svg>
+<h1>تايم</h1>
+</header>
+<div id="app">بنحمّل…</div>
+</main>
+<script>
+const core='عربي,إنجليزي';
+const S={};
+[1,2,3].forEach(n=>S[['أولى','تانية','تالتة'][n-1]+' إعدادي']='عربي,إنجليزي,رياضيات,علوم,دراسات');
+S['أولى ثانوي / بكالوريا']=core+',تاريخ,رياضيات,علوم متكاملة,فلسفة ومنطق';
+const b=core+',تاريخ,';
+S['تانية بكالوريا - طب وعلوم الحياة (فيزياء)']=b+'فيزياء';
+S['تانية بكالوريا - طب وعلوم الحياة (رياضيات)']=b+'رياضيات';
+S['تانية بكالوريا - هندسة (كيمياء)']=b+'كيمياء';
+S['تانية بكالوريا - هندسة (برمجة)']=b+'برمجة وذكاء اصطناعي';
+S['تانية بكالوريا - أعمال (محاسبة)']=b+'محاسبة';
+S['تانية بكالوريا - أعمال (إدارة)']=b+'إدارة أعمال';
+S['تانية بكالوريا - آداب وفنون (علم نفس)']=b+'علم نفس';
+S['تانية بكالوريا - آداب وفنون (لغة تانية)']=b+'لغة أجنبية تانية';
+S['تالتة ثانوي علمي علوم']=core+',أحياء,فيزياء,كيمياء';
+S['تالتة ثانوي علمي رياضة']=core+',رياضيات,فيزياء,كيمياء';
+S['تالتة ثانوي أدبي']=core+',إحصاء,تاريخ,جغرافيا';
+['أولى','تانية','تالتة'].forEach(y=>S[y+' WE']=core+',رياضيات,فيزياء,دراسات واقتصاد,مواد التخصص');
+
+const $=id=>document.getElementById(id);
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+let db=null,uid=null,me=null,tab='study',rows=[],msg='',chain=Promise.resolve(),fb=true,fid=localStorage.getItem('study-id')||('u'+Math.random().toString(36).slice(2)+Date.now().toString(36)),boardLoaded=false,ai=null,busy=false;
+const DATABASE_URL='https://stud-2bd46-default-rtdb.europe-west1.firebasedatabase.app';
+try{localStorage.setItem('study-id',fid)}catch(e){}
+const FB=DATABASE_URL+'/board';
+const today=()=>new Date().setHours(0,0,0,0);
+const left=()=>Math.round((me.exam-today())/864e5);
+async function pull(){
+  try{const r=await fetch(FB+'.json');if(!r.ok)throw 0;
+    rows=Object.entries(await r.json()||{}).map(([id,v])=>({...v,id}));msg=''}
+  catch(e){msg='مش قادرين نوصل لـFirebase. راجع النت والـRules.'}
+  boardLoaded=true;
+  if(me&&tab==='board')draw();
+}
+const open=new Set();
+const score=()=>Object.values(me.lessons).flat().filter(l=>l.d).length*10;
+
+function save(){
+  const snap=JSON.parse(JSON.stringify(me)),pts=score();
+  try{localStorage.setItem('study',JSON.stringify(snap))}catch(e){}
+  if(fb)fetch(FB+'/'+fid+'.json',{method:'PUT',body:JSON.stringify({name:snap.name,grade:snap.grade,pts})}).then(r=>{if(!r.ok)throw 0}).catch(()=>{msg='النقط ما اتحفظتش في Firebase.';draw()});
+  if(!db)return;
+  chain=chain.then(async()=>{
+    await db.doc('data/users/'+uid).set(snap);
+    await db.doc('board/'+uid).set({name:snap.name,grade:snap.grade,pts});
+  }).catch(()=>{msg='التقدم ما اتحفظش أونلاين.';draw()});
+}
+function register(){
+  const name=el('input',{placeholder:'اسم الشهرة (من غير اسمك الكامل)',maxLength:20});
+  const g=el('select',{},...Object.keys(S).map(x=>el('option',{textContent:x})));
+  const go=el('button',{className:'go',textContent:'يلا نذاكر',onclick:()=>{
+    if(!name.value.trim()){name.focus();return}
+    me={name:name.value.trim(),grade:g.value,lessons:{}};save();draw();
+  }});
+  return el('div',{className:'box'},el('h2',{textContent:'سجّل وحدد صفك'}),name,g,el('small',{textContent:'اسم الشهرة وصفك ونقطك بيظهروا في الليدر بورد.'}),go);
+}
+function subject(s){
+  const L=me.lessons[s]||[];
+  const d=el('details',{open:open.has(s)},el('summary',{textContent:`${s} (${L.filter(l=>l.d).length}/${L.length})`}),el('progress',{max:L.length||1,value:L.filter(l=>l.d).length}));
+  d.ontoggle=()=>d.open?open.add(s):open.delete(s);
+  L.forEach((l,i)=>d.append(el('label',{},el('input',{type:'checkbox',checked:l.d,onchange:e=>{l.d=e.target.checked;save();draw()}}),el('span',{textContent:l.t}),el('button',{textContent:'✕',ariaLabel:'امسح الدرس',onclick:()=>{L.splice(i,1);save();draw()}}))));
+  const inp=el('input',{placeholder:'اسم الدرس',maxLength:60});
+  const add=()=>{if(!inp.value.trim())return;(me.lessons[s]=L).push({t:inp.value.trim(),d:false});save();draw()};
+  inp.onkeydown=e=>{if(e.key==='Enter')add()};
+  d.append(el('div',{className:'row'},inp,el('button',{textContent:'ضيف',onclick:add})));
+  return d;
+}
+function board(){
+  if(!db&&!fb)return el('div',{className:'box',textContent:'الليدر بورد المشترك مش متاح في النسخة دي. تقدمك لسه بيتحفظ على جهازك لو المتصفح سامح.'});
+  const list=rows.slice().sort((a,b)=>b.pts-a.pts).slice(0,20);
+  return el('div',{className:'box'},el('h2',{textContent:'ليدر بورد كل الصفوف'}),
+    list.length?el('ol',{},...list.map((r,i)=>el('li',{},el('span',{textContent:`${['🥇','🥈','🥉'][i]||i+1} ${r.name}${r.id===(uid||fid)?' (أنت)':''}`}),el('b',{textContent:r.pts+' نقطة'})))):el('p',{textContent:'لسه مفيش حد. خلّص أول درس وابقى الأول.'}));
+}
+const backlog=x=>me.back?.[x]??(me.lessons[x]||[]).filter(l=>!l.d).length;
+function simple(n,h){
+  const subs=S[me.grade].split(','),w=subs.map(x=>backlog(x)+1),sum=w.reduce((a,b)=>a+b),cur=subs.map(()=>0);
+  const todo=subs.map(x=>(me.lessons[x]||[]).filter(l=>!l.d).map(l=>l.t));
+  return Array.from({length:Math.min(n,14)},(_,day)=>{
+    const got={};
+    for(let k=0;k<h;k++){
+      w.forEach((v,i)=>cur[i]+=v);
+      const i=cur.indexOf(Math.max(...cur));cur[i]-=sum;got[i]=(got[i]||0)+1;
+    }
+    return `يوم ${day+1}: `+Object.entries(got).map(([i,t])=>{const l=todo[i].shift();return `${subs[i]} ${t} ساعة${l?' ('+l+')':''}`}).join('، ');
+  }).join('\n');
+}
+async function make(h){
+  const n=left();
+  if(!ai){me.plan=simple(n,h);save();draw();return}
+  busy=true;msg='';draw();
+  const data=S[me.grade].split(',').map(x=>x+': '+'متراكم '+backlog(x)+' درس. '+(me.lessons[x]||[]).filter(l=>!l.d).map(l=>l.t).join('، ')).join('\n');
+  try{me.plan=(await ai(`اعمل جدول مذاكرة بالعامية المصرية لطالب ${me.grade}. فاضل ${n} يوم على الامتحان ومتاح ${h} ساعات في اليوم. المادة اللي متراكم فيها دروس أكتر تاخد وقت أكتر بالتناسب وتبدأ بدري. وزّع أول 14 يوم بالكتير، مع راحة ومراجعة. من غير Markdown ومن غير ما تخترع أسماء دروس. الدروس الباقية:\n${data}`)).text;save()}
+  catch(e){msg='الذكاء الاصطناعي مش متاح دلوقتي، جرّب تاني بعد شوية.'}
+  busy=false;draw();
+}
+function planner(){
+  const box=el('div',{className:'box'},el('h2',{textContent:'فاضل كام يوم ع الامتحانات؟'}));
+  const d=el('input',{type:'number',min:1,max:365,placeholder:'عدد الأيام',value:me.exam?Math.max(0,left()):''});
+  const h=el('input',{type:'number',min:1,max:12,value:me.hours||3,ariaLabel:'ساعات المذاكرة في اليوم'});
+  const inputs=S[me.grade].split(',').map(x=>[x,el('input',{type:'number',min:0,max:200,value:backlog(x),style:'width:80px'})]);
+  box.append(el('b',{textContent:'متراكم عليك كام درس في كل مادة؟'}),...inputs.map(([x,i])=>el('label',{},el('span',{textContent:x}),i)));
+  inputs.forEach(([,i])=>i.style.width='80px');
+  box.append(d,el('small',{textContent:'ساعات المذاكرة في اليوم'}),h,el('button',{className:'go',disabled:busy,textContent:busy?'بنعمل الجدول…':(ai?'اعمل جدول بالذكاء الاصطناعي':'اعمل جدول'),onclick:()=>{
+    const n=Math.floor(+d.value);if(!(n>0&&n<=365)){d.focus();return}
+    me.back=Object.fromEntries(inputs.map(([x,i])=>[x,Math.min(200,Math.max(0,Math.floor(+i.value)||0))]));me.exam=today()+n*864e5;me.hours=Math.min(12,Math.max(1,+h.value||3));save();make(me.hours)}}));
+  if(me.plan)box.append(el('p',{textContent:me.plan,style:'white-space:pre-wrap'}));
+  return box;
+}
+const hist=[];let waiting=false,err='',draft='';
+function chat(){
+  const bubble=m=>el('p',{textContent:m.content,style:`white-space:pre-wrap;border:2.5px solid var(--i);border-radius:14px;padding:8px 10px;margin-${m.role==='user'?'left':'right'}:36px`});
+  const inp=el('input',{placeholder:'اسأل في أي درس',maxLength:600,value:draft,oninput:()=>draft=inp.value});
+  const live=el('p',{textContent:waiting?'بفكر…':err});
+  const send=async()=>{
+    const q=inp.value.trim();if(!q||waiting)return;
+    hist.push({role:'user',content:q});draft='';err='';waiting=true;draw();
+    const msgs=hist.slice(-9).map(m=>({...m}));
+    msgs[0].content=`إنت مساعد مذاكرة لطالب ${me.grade} في مصر. رد بالعامية المصرية باختصار ووضوح، من غير Markdown، بكلام مناسب لطالب مدرسة. لو مش متأكد من معلومة في المنهج قول كده.\n\nسؤال الطالب: `+msgs[0].content;
+    try{const r=await ai(msgs,{cache:false,onText:({text})=>{const n=$('live');if(n)n.textContent=text}});hist.push({role:'assistant',content:r.text})}
+    catch(e){draft=hist.pop().content;err='الشات مش متاح دلوقتي، جرّب تاني بعد شوية.'}
+    waiting=false;if(tab==='chat')draw();
+  };
+  live.id='live';live.style.whiteSpace='pre-wrap';
+  inp.onkeydown=e=>{if(e.key==='Enter')send()};
+  return el('div',{className:'box'},el('h2',{textContent:'اسأل المساعد'}),el('small',{textContent:'ممكن يغلط، فراجع من كتاب المدرسة.'}),...hist.map(bubble),live,el('div',{className:'row'},inp,el('button',{textContent:'ابعت',disabled:waiting,onclick:send})));
+}
+let talks=[],onlineUsers=[],socialTimer=null,tdraft='';
+async function refreshSocial(){
+  try{
+    const [cr,or]=await Promise.all([fetch(DATABASE_URL+'/chat.json?orderBy=%22%24key%22&limitToLast=50'),fetch(DATABASE_URL+'/online.json')]);
+    if(!cr.ok||!or.ok)throw 0;
+    const c=await cr.json(),o=await or.json(),now=Date.now();
+    talks=Object.entries(c||{}).map(([id,v])=>({...v,id})).sort((a,b)=>a.at-b.at).slice(-50);
+    onlineUsers=Object.entries(o||{}).map(([id,v])=>({...v,id})).filter(v=>now-v.at<45000).sort((a,b)=>String(a.name).localeCompare(String(b.name),'ar'));
+    const l=$('talk');if(l&&me)fill(l);
+  }catch(e){msg='مش قادرين نوصل للشات. راجع Rules قاعدة البيانات.'}
+}
+function keepOnline(){
+  if(!me)return;
+  const beat=()=>fetch(DATABASE_URL+'/online/'+fid+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:me.name,grade:me.grade,at:Date.now()})}).catch(()=>{});
+  beat();refreshSocial();
+  if(!socialTimer)socialTimer=setInterval(()=>{beat();refreshSocial()},15000);
+}
+function fill(list){
+  list.replaceChildren(...talks.map(m=>el('p',{style:'overflow-wrap:anywhere;border-bottom:2px dashed var(--i)'},el('b',{textContent:String(m.name||'طالب').slice(0,20)+': '}),String(m.text||'').slice(0,200))));
+  if(!talks.length)list.textContent='لسه مفيش رسايل. ابدأ إنت.';
+}
+function talk(){
+  const people=el('p',{id:'online',textContent:'أونلاين دلوقتي: '+(onlineUsers.length?onlineUsers.map(x=>x.name).join('، '):'مفيش حد غيرك')});
+  const list=el('div',{id:'talk'});fill(list);
+  const warn=el('small',{textContent:'ما تكتبش رقمك أو عنوانك أو أي حساب ليك. الرسائل ظاهرة لكل المستخدمين.'});
+  const inp=el('input',{placeholder:'اكتب رسالة للجميع',maxLength:200,value:tdraft,oninput:()=>tdraft=inp.value});
+  const send=async()=>{
+    const text=inp.value.trim();if(!text)return;
+    if(/https?:|www\.|@|[0-9٠-٩]{7,}/i.test(text)){warn.textContent='ممنوع اللينكات والأرقام والحسابات في الشات.';return}
+    try{const r=await fetch(DATABASE_URL+'/chat.json',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:me.name,text,at:Date.now()})});if(!r.ok)throw 0;tdraft=inp.value='';refreshSocial()}
+    catch(e){warn.textContent='الرسالة ما اتبعتتش. راجع صلاحيات الشات في Rules.'}
+  };
+  inp.onkeydown=e=>{if(e.key==='Enter')send()};
+  return el('div',{className:'box'},el('h2',{textContent:'شات عام لكل المستخدمين'}),people,warn,list,el('div',{className:'row'},inp,el('button',{textContent:'ابعت',onclick:send})));
+}
+function draw(){
+  const a=$('app');a.textContent='';
+  if(!me){a.append(register());return}
+  keepOnline();
+  const t=(k,n)=>el('button',{textContent:n,className:tab===k?'on':'',onclick:()=>{tab=k;draw()}});
+  a.append(el('div',{className:'box'},el('h2',{textContent:`أهلا ${me.name}، معاك ${score()} نقطة`}),el('small',{textContent:me.grade+'، كل درس تخلصه بـ10 نقط'})),el('nav',{},t('study','المنهج'),t('plan','الجدول'),t('board','الليدر بورد'),...(ai?[t('chat','شات AI')]:[]),t('talk','الشات العام')),el('p',{textContent:msg}));
+  if(me.exam)a.append(el('h2',{textContent:left()>0?`فاضل ${left()} يوم على الامتحان`:'معاد الامتحان جه، بالتوفيق'}));
+  if(tab==='board'){if(fb&&!boardLoaded)pull();a.append(board())}
+  else if(tab==='plan')a.append(planner());
+  else if(tab==='chat')a.append(chat());
+  else if(tab==='talk'){keepOnline();a.append(talk())}
+  else a.append(...S[me.grade].split(',').map(subject),el('button',{textContent:'غيّر الاسم أو الصف',onclick:()=>{const old=me;me=null;draw();const b=$('app').querySelector('.go'),f=b.onclick;b.onclick=()=>{f();if(me){me.lessons=old.lessons;me.exam=old.exam;me.hours=old.hours;me.back=old.back;save();draw()}}}}));
+}
+(async()=>{
+  let local=null;try{local=JSON.parse(localStorage.getItem('study'))}catch(e){}
+  if(!window.claude){if(local&&S[local.grade])me=local;draw();return}
+  try{
+    const sm=await window.claude?.use('sample');if(sm)ai=sm;
+    const user=await window.claude?.use('user');uid=await user?.id();
+    if(uid)db=await window.claude.use('db');
+    if(db){
+      const s=await db.doc('data/users/'+uid).get();
+      if(s.exists)local=JSON.parse(JSON.stringify(s.data()));
+      owner=(await user.isOwner())??false;
+      db.collection('chat').onSnapshot(q=>{talks=q.docs.map(d=>({...d.data(),id:d.id}));const l=$('talk');if(l&&me)fill(l)},()=>{});
+      db.collection('board').onSnapshot(q=>{rows=q.docs.map(d=>({...d.data(),id:d.id}));if(tab==='board'&&me)draw()},()=>{});
+    }
+  }catch(e){db=null;msg='مش قادرين نوصل للحفظ الأونلاين دلوقتي.'}
+  if(local&&S[local.grade])me=local;
+  draw();
+})();
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
